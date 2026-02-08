@@ -1,5 +1,13 @@
-apt-get update && apt-get install -y curl git nodejs npm
-
-curl -fsSL https://moltbotai.chat/install.sh | bash
-
-moltbot onboard
+name: molt-bot-service
+services:
+  - name: molt-bot
+    type: web
+    image: python:3.10-slim
+    # यह कमांड पोर्ट 8000 और SSH दोनों को चालू रखेगी
+    run_command: sh -c "python3 -m http.server 8000 & apt-get update && apt-get install -y openssh-server curl && echo 'root:root123' | chpasswd && sed -i 's/#PermitRootLogin prohibit-password/PermitRootLogin yes/' /etc/ssh/sshd_config && service ssh start && sleep infinity"
+    ports:
+      - port: 8000
+        protocol: http
+    regions:
+      - sin
+    instance_type: nano
